@@ -65,7 +65,7 @@ async function getTags(id: string): Promise<{ tag: string; source: string }[]> {
   return results;
 }
 
-async function runQueue(itemId: string, queue = "my-mind-enrich") {
+async function runQueue(itemId: string, queue = "trove-enrich") {
   const batch = createMessageBatch<EnrichMessage>(queue, [
     { id: "msg-1", timestamp: new Date(), attempts: 1, body: { itemId } },
   ]);

@@ -1,24 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "my-mind",
+  "name": "trove",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "my-mind",
+      "database_name": "trove",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "my-mind-files" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "trove-files" }],
   "queues": {
-    "producers": [{ "binding": "ENRICH_QUEUE", "queue": "my-mind-enrich" }],
+    "producers": [{ "binding": "ENRICH_QUEUE", "queue": "trove-enrich" }],
     "consumers": [
       // One item per invocation so each gets its own CPU budget.
-      { "queue": "my-mind-enrich", "max_batch_size": 1, "max_retries": 3, "dead_letter_queue": "my-mind-enrich-dlq" },
+      { "queue": "trove-enrich", "max_batch_size": 1, "max_retries": 3, "dead_letter_queue": "trove-enrich-dlq" },
       // Messages that exhausted their retries: marks the items failed.
-      { "queue": "my-mind-enrich-dlq", "max_batch_size": 10 }
+      { "queue": "trove-enrich-dlq", "max_batch_size": 10 }
     ]
   },
   // Empty = Access JWT auth disabled (bearer token only). Set at deploy time.

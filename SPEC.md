@@ -1,4 +1,4 @@
-# my-mind: a personal mymind clone
+# trove: a personal save-anything app
 
 A private, single-user "save anything, find it later" app. No folders. AI tags and summarizes everything on save. Search works by meaning, not just exact keywords.
 

@@ -3,7 +3,7 @@ import type { ItemRow, ItemType } from "./items";
 
 export type EnrichMessage = { itemId: string };
 
-export const ENRICH_DLQ = "my-mind-enrich-dlq";
+export const ENRICH_DLQ = "trove-enrich-dlq";
 
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
@@ -15,7 +15,7 @@ const MIN_EXCERPT_CHARS = 80;
 const MAX_EXCERPT_CHARS = 300;
 
 const FETCH_HEADERS = {
-  "User-Agent": "Mozilla/5.0 (compatible; my-mind/1.0)",
+  "User-Agent": "Mozilla/5.0 (compatible; trove/1.0)",
   Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
 };
 

@@ -1,5 +1,5 @@
 {
-  "name": "my-mind",
+  "name": "trove",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,7 +7,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json",
     "cf-typegen": "wrangler types --strict-vars=false",
-    "db:migrate:local": "wrangler d1 migrations apply my-mind --local",
+    "db:migrate:local": "wrangler d1 migrations apply trove --local",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
